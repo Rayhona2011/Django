@@ -1,0 +1,275 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack — Kurslar, Davomat va To'lovlar</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Yuqori Navigatsiya Paneli -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">Edu<span>Track</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="#kurslar">Kurslar</a>
+                <a href="#reyting">Reyting</a>
+                <a href="#davomat">Davomat</a>
+                <a href="#tolov">To'lov holati</a>
+                <a href="#boglanish">Aloqa</a>
+            </nav>
+            <div class="current-user">
+                <div class="user-avatar">ED</div>
+                <div class="user-meta">
+                    <span class="u-name">EduTrack Portal</span>
+                    <span class="u-rank">Talabalar monitoringi</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        
+        <!-- Tepadagi Banner -->
+        <section class="hero-banner">
+            <div class="banner-text">
+                <h1>EduTrack — O'quv markazi umumiy portali 🏆</h1>
+                <p>Kurslar bo'yicha interaktiv davomat jurnali, reyting va oylik to'lovlar holati.</p>
+            </div>
+            <button type="button" class="btn-pdf">📄 Umumiy hisobotni PDF yuklash</button>
+        </section>
+
+        <!-- KURSLAR BO'LIMI -->
+        <section id="kurslar" class="section-block">
+            <div class="section-header">
+                <h2>📚 Markazdagi faol kurslar</h2>
+                <span class="badge-info">3 ta yo'nalish</span>
+            </div>
+            <div class="courses-grid">
+                {% for i in kurs %}
+                <div class="course-card">
+                    <div class="course-top">
+                        <span class="c-tag backend">{{ i.type }}</span>
+                        <span class="c-price">{{ i.price }} so'm/oy</span>
+                    </div>
+                    <h3>{{ i.name }}</h3>
+                    <p>{{ i.info }}</p>
+                    <div class="course-meta">
+                        <span>👨‍🏫 Ustoz: {{ i.teacher }}</span>
+                        <span>👥 {{ i.student_number }} ta talaba</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- TALABALAR REYTINGI -->
+        <section id="reyting" class="section-block">
+            <div class="section-header">
+                <h2>🏆 Talabalar umumiy reytingi va ballari</h2>
+                <span class="badge-info">Dekabr, 2026</span>
+            </div>
+            <div class="table-container">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>O'rin</th>
+                            <th>Talaba FISH</th>
+                            <th>Kursi</th>
+                            <th>Davomat %</th>
+                            <th>Oxirgi imtihon</th>
+                            <th>Umumiy ball</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for i in students %}
+                        <tr>
+                            <td><span class="rank-num top-1">{{i.orin}}</span></td>
+                            <td><strong>{{i.name}}</strong></td>
+                            <td>{{i.kursi}}</td>
+                            <td><span class="pct green">{{i.davomat}}</span></td>
+                            <td>{{i.imtihon_ball}}</td>
+                            <td><strong class="total-score">{{i.umumiy_ball}}</strong></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- KUNLIK DAVOMAT JURNALI -->
+        <section id="davomat" class="section-block">
+            <div class="section-header">
+                <h2>📅 Davomat jurnali</h2>
+
+                <div class="course-tabs">
+                    <button type="button" class="course-tab active" data-filter="all">
+                        Barchasi
+                    </button>
+                    {% for k in kurs %}
+                        <button type="button" class="course-tab" data-filter="{{ k.name }}">
+                            {{ k.name }}
+                        </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="students-table" id="davomat-table">
+                    <thead>
+                        <tr>
+                            <th>Talaba FISH</th>
+                            <th>Kursi</th>
+                            <th>Sana</th>
+                            <th>Holati</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in davomat %}
+                            <tr data-kurs="{{ i.kurs }}">
+                                <td><strong>{{ i.talaba_fish }}</strong></td>
+                                <td>{{ i.kurs }}</td>
+                                <td>{{ i.sana }}</td>
+                                <td>{{ i.holat }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- OYLIK TO'LOV HOLATI -->
+        <section id="tolov" class="section-block">
+            <div class="section-header">
+                <h2>💳 Oylik to'lov holati</h2>
+                <span class="badge-info">Jami: {{ tolovlar.count }} nafar talaba</span>
+            </div>
+
+            <div class="payments-grid">
+                <div class="payment-box paid-box">
+                    <div class="box-title">
+                        <h3>✅ To'laganlar</h3>
+                        <span class="count-pill green">{{ tolaganlar.count }} nafar</span>
+                    </div>
+                    <ul class="pay-list">
+                        {% for t in tolaganlar %}
+                            <li>
+                                <div>
+                                    <strong>{{ t.talaba_fish }}</strong>
+                                    <span>{{ t.kurs }} • {{ t.sana }}</span>
+                                </div>
+                                <span class="amount green">+{{ t.summa }} so'm</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="payment-box unpaid-box">
+                    <div class="box-title">
+                        <h3>⚠️ To'lamaganlar</h3>
+                        <span class="count-pill red">{{ tolamaganlar.count }} nafar</span>
+                    </div>
+                    <ul class="pay-list">
+                        {% for t in tolamaganlar %}
+                            <li>
+                                <div>
+                                    <strong>{{ t.talaba_fish }}</strong>
+                                    <span>{{ t.kurs }} • {{ t.sana }}</span>
+                                </div>
+                                <span class="amount red">{{ t.summa }} so'm qarz</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Biz bilan bog'lanish bo'limi -->
+    <section id="boglanish">
+        <form action="" method="post">
+            {% csrf_token %}
+            <input type="text" name="ism" placeholder="Ismingiz" required>
+            <input type="tel" name="telefon" placeholder="Telefon raqam" required>
+            <input type="date" name="tugilgan_kun" required>
+
+            <button type="submit" class="message-btn">
+                Ma'lumot yuborish
+            </button>
+        </form>
+    </section>
+
+    {% if request.GET.yuborildi %}
+        <p id="success-message">Ma'lumot yuborildi</p>
+    {% endif %}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Davomat kurs filtri
+            const tabs = document.querySelectorAll("#davomat .course-tab");
+            const rows = document.querySelectorAll("#davomat-table tbody tr");
+
+            function normalizeText(text) {
+                return (text || "").trim().toLowerCase();
+            }
+
+            tabs.forEach((tab) => {
+                tab.addEventListener("click", function () {
+                    const target = normalizeText(this.getAttribute("data-filter"));
+
+                    tabs.forEach((t) => t.classList.remove("active"));
+                    this.classList.add("active");
+
+                    rows.forEach((row) => {
+                        const rowCourse = normalizeText(row.getAttribute("data-kurs"));
+                        if (target === "all" || rowCourse === target) {
+                            row.style.display = "";
+                        } else {
+                            row.style.display = "none";
+                        }
+                    });
+                });
+            });
+
+            // "Ma'lumot yuborildi" xabarini 5 soniyadan so'ng yumshoq yo'qotish
+            const successMsg = document.getElementById("success-message");
+            if (successMsg) {
+                successMsg.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+
+                setTimeout(function () {
+                    successMsg.style.opacity = "0";
+                    successMsg.style.transform = "translateY(-6px)";
+
+                    setTimeout(function () {
+                        successMsg.style.display = "none";
+                    }, 500);
+
+                    if (window.location.search.includes("yuborildi=1")) {
+                        const cleanUrl = window.location.pathname + window.location.hash;
+                        window.history.replaceState({}, document.title, cleanUrl);
+                    }
+                }, 5000);
+            }
+
+            // "Aloqa" bosilganda xabar bo'limiga ravon o'tish
+            const aloqaLink = document.querySelector('.nav-links a[href="#boglanish"]');
+            const contactSection = document.getElementById("boglanish");
+
+            if (aloqaLink && contactSection) {
+                aloqaLink.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
